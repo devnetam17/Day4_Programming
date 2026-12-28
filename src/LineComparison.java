@@ -5,7 +5,9 @@ public class LineComparison {
 
     public static void main(String[] args) {
         LOGGER.info("Welcome to Line Comparison Computation Program on Master Branch");
-        LOGGER.info("Length of line: " + calculateLength(1, 2, 4, 6));
+        Double firstLength = calculateLength(1, 2, 4, 6);
+        Double secondLength = calculateLength(2, 3, 5, 7);
+        LOGGER.info("Are both lines equal: " + firstLength.equals(secondLength));
     }
 
     private static double calculateLength(int x1, int y1, int x2, int y2) {
