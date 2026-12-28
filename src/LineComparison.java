@@ -5,18 +5,16 @@ public class LineComparison {
 
     public static void main(String[] args) {
         LOGGER.info("Welcome to Line Comparison Computation Program on Master Branch");
-        Double firstLength = calculateLength(1, 2, 4, 6);
-        Double secondLength = calculateLength(2, 3, 8, 11);
-        LOGGER.info("Are both lines equal: " + firstLength.equals(secondLength));
-        LOGGER.info(compareLengths(firstLength, secondLength));
+        Line firstLine = new Line(new Point(1, 2), new Point(4, 6));
+        Line secondLine = new Line(new Point(2, 3), new Point(8, 11));
+        LOGGER.info("Length of Line 1: " + firstLine.getLength());
+        LOGGER.info("Length of Line 2: " + secondLine.getLength());
+        LOGGER.info("Are both lines equal: " + firstLine.equals(secondLine));
+        LOGGER.info(compareLines(firstLine, secondLine));
     }
 
-    private static double calculateLength(int x1, int y1, int x2, int y2) {
-        return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
-    }
-
-    private static String compareLengths(Double firstLength, Double secondLength) {
-        int result = firstLength.compareTo(secondLength);
+    private static String compareLines(Line firstLine, Line secondLine) {
+        int result = firstLine.compareTo(secondLine);
         if (result == 0) {
             return "Line 1 is equal to Line 2";
         }
